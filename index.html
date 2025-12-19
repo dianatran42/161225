@@ -1,62 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Python Day 1 Demo</title>
-  <style>
-    body {
-      background: #0d0d0d;
-      color: #e6e6e6;
-      font-family: "Courier New", monospace;
-      padding: 40px;
-    }
-    .terminal {
-      max-width: 800px;
-      margin: auto;
-    }
-    .green {
-      color: #00ff66;
-    }
-    button {
-      margin-bottom: 20px;
-      padding: 6px 14px;
-      background: #1f1f1f;
-      color: white;
-      border: 1px solid #444;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    button:hover {
-      background: #333;
-    }
-    input {
-      background: transparent;
-      border: none;
-      color: #e6e6e6;
-      font-family: inherit;
-      font-size: 16px;
-      outline: none;
-      width: 300px;
-    }
-    .prompt {
-      margin-top: 10px;
-    }
-  </style>
-</head>
-<body>
-
-<div class="terminal">
-  <div class="green">Click Run to run the final project you will build.</div>
-  <br>
-  <button onclick="start()">Run</button>
-  <div id="output"></div>
-</div>
-
 <script>
   const output = document.getElementById("output");
   let step = 0;
-  let city = "";
-  let pet = "";
+  let color = "";
+  let flower = "";
 
   function print(text) {
     const line = document.createElement("div");
@@ -80,12 +26,12 @@
         wrapper.textContent = question + " " + value;
 
         if (step === 0) {
-          city = value;
+          color = value;
           step++;
-          ask("What's your pet's name?");
+          ask("What is your favorite flower?");
         } else {
-          pet = value;
-          print("Your band name could be " + city + " " + pet);
+          flower = value;
+          print("Your Nickname could be: " + color + " " + flower);
         }
       }
     });
@@ -94,10 +40,7 @@
   function start() {
     output.innerHTML = "";
     step = 0;
-    print("Welcome to the Band Name Generator.");
-    ask("What's the name of the city you grew up in?");
+    print("Welcome to the Nickname Generator");
+    ask("What is your favorite color?");
   }
 </script>
-
-</body>
-</html>
