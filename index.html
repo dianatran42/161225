@@ -5,48 +5,106 @@
   <title>Python Day 1 Demo</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      margin: 40px;
-      line-height: 1.6;
+      background-color: #0d0d0d;
+      color: #e6e6e6;
+      font-family: "Courier New", monospace;
+      padding: 40px;
     }
-    pre {
-      background: #f4f4f4;
-      padding: 15px;
-      border-radius: 6px;
+
+    .terminal {
+      max-width: 800px;
+      margin: auto;
     }
-    h1 {
-      color: #2c3e50;
+
+    .green {
+      color: #00ff66;
+    }
+
+    .prompt {
+      margin-top: 10px;
+    }
+
+    input {
+      background: transparent;
+      border: none;
+      color: #e6e6e6;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+      width: 300px;
+    }
+
+    button {
+      margin-bottom: 20px;
+      padding: 6px 14px;
+      background: #1f1f1f;
+      color: white;
+      border: 1px solid #444;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button:hover {
+      background: #333;
     }
   </style>
 </head>
 <body>
 
-  <h1>🐍 Python Day 1 – Nickname Generator</h1>
+<div class="terminal">
+  <div class="green">Click Run to run the final project you will build.</div>
+  <br>
+  <button onclick="start()">Run</button>
 
-  <p>This is a demo for Python Day 1.</p>
+  <div id="output"></div>
+</div>
 
-  <h2>📌 What the program does</h2>
-  <ul>
-    <li>Ask user for input</li>
-    <li>Process the input</li>
-    <li>Print a result</li>
-  </ul>
+<script>
+  const output = document.getElementById("output");
+  let step = 0;
+  let city = "";
+  let pet = "";
 
-  <h2>💻 Python Code</h2>
-  <pre>
-print("Welcome to the Nickname Generator")
-color = input("What is your favorite color? ")
-animal = input("What is your favorite animal? ")
-print("Your nickname is:", color, animal)
-  </pre>
+  function print(text) {
+    const line = document.createElement("div");
+    line.textContent = text;
+    output.appendChild(line);
+  }
 
-  <h2>🖥 Example Output</h2>
-  <pre>
-Welcome to the Nickname Generator
-What is your favorite color? blue
-What is your favorite animal? cat
-Your nickname is: blue cat
-  </pre>
+  function ask(question) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "prompt";
+    wrapper.innerHTML = question + " ";
+    const input = document.createElement("input");
+    wrapper.appendChild(input);
+    output.appendChild(wrapper);
+    input.focus();
+
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        const value = input.value;
+        wrapper.removeChild(input);
+        wrapper.textContent = question + " " + value;
+
+        if (step === 0) {
+          city = value;
+          step++;
+          ask("What's your pet's name?");
+        } else {
+          pet = value;
+          print("Your band name could be " + city + " " + pet);
+        }
+      }
+    });
+  }
+
+  function start() {
+    output.innerHTML = "";
+    step = 0;
+    print("Welcome to the Band Name Generator.");
+    ask("What's the name of the city you grew up in?");
+  }
+</script>
 
 </body>
 </html>
