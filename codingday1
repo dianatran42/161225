@@ -1,0 +1,46 @@
+<script>
+  const output = document.getElementById("output");
+  let step = 0;
+  let color = "";
+  let flower = "";
+
+  function print(text) {
+    const line = document.createElement("div");
+    line.textContent = text;
+    output.appendChild(line);
+  }
+
+  function ask(question) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "prompt";
+    wrapper.innerHTML = question + " ";
+    const input = document.createElement("input");
+    wrapper.appendChild(input);
+    output.appendChild(wrapper);
+    input.focus();
+
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        const value = input.value;
+        wrapper.removeChild(input);
+        wrapper.textContent = question + " " + value;
+
+        if (step === 0) {
+          color = value;
+          step++;
+          ask("What is your favorite flower?");
+        } else {
+          flower = value;
+          print("Your Nickname could be: " + color + " " + flower);
+        }
+      }
+    });
+  }
+
+  function start() {
+    output.innerHTML = "";
+    step = 0;
+    print("Welcome to the Nickname Generator");
+    ask("What is your favorite color?");
+  }
+</script>
