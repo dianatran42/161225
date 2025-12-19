@@ -5,35 +5,18 @@
   <title>Python Day 1 Demo</title>
   <style>
     body {
-      background-color: #0d0d0d;
+      background: #0d0d0d;
       color: #e6e6e6;
       font-family: "Courier New", monospace;
       padding: 40px;
     }
-
     .terminal {
       max-width: 800px;
       margin: auto;
     }
-
     .green {
       color: #00ff66;
     }
-
-    .prompt {
-      margin-top: 10px;
-    }
-
-    input {
-      background: transparent;
-      border: none;
-      color: #e6e6e6;
-      font-family: inherit;
-      font-size: 16px;
-      outline: none;
-      width: 300px;
-    }
-
     button {
       margin-bottom: 20px;
       padding: 6px 14px;
@@ -43,9 +26,20 @@
       cursor: pointer;
       font-family: inherit;
     }
-
     button:hover {
       background: #333;
+    }
+    input {
+      background: transparent;
+      border: none;
+      color: #e6e6e6;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+      width: 300px;
+    }
+    .prompt {
+      margin-top: 10px;
     }
   </style>
 </head>
@@ -55,7 +49,6 @@
   <div class="green">Click Run to run the final project you will build.</div>
   <br>
   <button onclick="start()">Run</button>
-
   <div id="output"></div>
 </div>
 
